@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Places | Heritage of Tamil Nadu</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .page-header {
+            margin-top: var(--header-height);
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .filters {
+            padding: var(--spacing-lg) 0;
+            background-color: var(--color-white);
+            border-bottom: 1px solid var(--color-stone-medium);
+            text-align: center;
+        }
+        .filter-btn {
+            background: none;
+            border: 1px solid var(--color-deep-green);
+            padding: var(--spacing-xs) var(--spacing-bs);
+            margin: 0 var(--spacing-xs);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+        }
+        .filter-btn.active {
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+        }
+        .places-container {
+            padding: var(--spacing-xl) 0;
+        }
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        .place-card {
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+        }
+        .place-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        .place-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .place-info {
+            padding: var(--spacing-md);
+        }
+        .place-region {
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+            color: var(--color-bronze);
+            font-weight: 700;
+        }
+        .place-title {
+            font-size: var(--text-lg);
+            margin: var(--spacing-xs) 0;
+        }
+        .place-desc {
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-md);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="map.html">Map</a>
+                <a href="places.html" class="active">Places</a>
+                <a href="trails.html">Trails</a>
+                <a href="learn.html">Learn</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <div class="page-header">
+        <div class="container">
+            <h1>Heritage Sites</h1>
+            <p>Explore the architectural marvels and sacred spaces of Tamil Nadu.</p>
+        </div>
+    </div>
+    <div class="filters">
+        <div class="container">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Temple">Temples</button>
+            <button class="filter-btn" data-filter="History">History</button>
+            <button class="filter-btn" data-filter="Art">Art</button>
+        </div>
+    </div>
+    <section class="places-container">
+        <div class="container">
+            <div class="places-grid" id="placesGrid">
+                <p>Loading...</p>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/api.js"></script>
+    <script>
+        let allPlaces = [];
+        document.addEventListener('DOMContentLoaded', async () => {
+            allPlaces = await HeritageAPI.getPlaces();
+            renderPlaces(allPlaces);
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filter = btn.getAttribute('data-filter');
+                    if (filter === 'all') {
+                        renderPlaces(allPlaces);
+                    } else {
+                        const filtered = allPlaces.filter(p => p.category === filter);
+                        renderPlaces(filtered);
+                    }
+                });
+            });
+        });
+        function renderPlaces(places) {
+            const grid = document.getElementById('placesGrid');
+            if (!places || places.length === 0) {
+                grid.innerHTML = '<p>No places found.</p>';
+                return;
+            }
+            grid.innerHTML = places.map(place => `
+                <div class="place-card">
+                    <img src="${place.images[0] || 'https://loremflickr.com/600/400/temple,india?lock=97'}" alt="${place.name}" class="place-img">
+                    <div class="place-info">
+                        <span class="place-region">${place.region}</span>
+                        <h3 class="place-title">${place.name}</h3>
+                        <p class="place-desc">${place.description}</p>
+                        <a href="places.html?id=${place._id}" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.5rem 1rem; margin-top: 1rem;">View Details</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>

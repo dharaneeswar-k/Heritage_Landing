@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Time to Visit | Heritage of Tamil Nadu</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .page-header {
+            margin-top: var(--header-height);
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .seasons-container {
+            padding: var(--spacing-xl) 0;
+        }
+        .season-card {
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-lg);
+            overflow: hidden;
+            display: flex;
+            box-shadow: var(--shadow-sm);
+            flex-direction: column;
+        }
+        @media (min-width: 768px) {
+            .season-card {
+                flex-direction: row;
+            }
+        }
+        .season-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        @media (min-width: 768px) {
+            .season-img {
+                width: 40%;
+                height: auto;
+            }
+        }
+        .season-content {
+            padding: var(--spacing-lg);
+            width: 100%;
+        }
+        .season-name {
+            font-size: var(--text-2xl);
+            color: var(--color-bronze);
+            margin-bottom: var(--spacing-xs);
+        }
+        .season-months {
+            font-weight: bold;
+            color: var(--color-deep-green);
+            margin-bottom: var(--spacing-md);
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="map.html">Map</a>
+                <a href="places.html">Places</a>
+                <a href="trails.html">Trails</a>
+                <a href="learn.html">Learn</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <div class="page-header">
+        <div class="container">
+            <h1>Best Time to Visit</h1>
+            <p>Plan your journey according to the seasons.</p>
+        </div>
+    </div>
+    <section class="content-intro" style="background-color: var(--color-stone-light);">
+        <div class="container">
+            <h2 class="section-title">Tropical All Year Round</h2>
+            <p>"Tamil Nadu generally has a tropical climate. While the plains can get hot, the hill stations offer a
+                cool retreat. Understanding the three major seasons will help you plan the perfect itinerary, whether
+                you are chasing festivals, temple hops, or wildlife safaris."</p>
+        </div>
+    </section>
+    <section class="content-split">
+        <div class="container split-wrapper">
+            <div class="split-text">
+                <h2>Understanding the Climate</h2>
+                <p><strong>Winter (Oct - Feb):</strong> The most pleasant time to visit. Temperatures are mild (20°C -
+                    30°C), making it ideal for walking tours, temple visits, and exploring the cities.</p>
+                <p><strong>Summer (Mar - Jun):</strong> Temperatures can soar above 40°C. This is the best time to
+                    escape to hill stations like Ooty, Kodaikanal, and Yercaud.</p>
+                <p><strong>Monsoon (Jul - Sep):</strong> The state receives rainfall from both the Southwest and
+                    Northeast monsoons. The landscapes turn lush green, and waterfalls like Courtallam are at their
+                    majestic best.</p>
+            </div>
+            <div class="split-img">
+                <img src="https://loremflickr.com/800/600/weather,sky?lock=weather1" alt="Tamil Nadu Sky">
+            </div>
+        </div>
+    </section>
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">Travel Essentials</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <img src="https://loremflickr.com/400/300/clothes,cotton?lock=pack1" alt="Cotton Clothes"
+                        class="feature-img">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Clothing</h3>
+                        <p>Light cottons are a must for the plains. If visiting hill stations, carry light woolens.
+                            Modest wear is required for temples.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <img src="https://loremflickr.com/400/300/water,bottle?lock=pack2" alt="Hydration"
+                        class="feature-img">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Hydration</h3>
+                        <p>Always carry a water bottle. Tender coconut water (Elaneer) is widely available and is the
+                            best natural electrolyte.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <img src="https://loremflickr.com/400/300/sun,hat?lock=pack3" alt="Sun Protection"
+                        class="feature-img">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Sun Protection</h3>
+                        <p>The tropical sun can be harsh. Sunscreen, sunglasses, and a wide-brimmed hat are highly
+                            recommended.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="seasons-container">
+        <div class="container">
+            <h2 class="section-title">Seasonal Highlights</h2>
+            <div id="seasonsList">
+                <p>Loading seasons...</p>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const seasons = await HeritageAPI.getSeasons();
+            const container = document.getElementById('seasonsList');
+            if (seasons && seasons.length > 0) {
+                container.innerHTML = seasons.map(s => `
+                    <div class="season-card">
+                        <img src="${s.image || 'https://loremflickr.com/600/400/nature,season?lock=season'}" alt="${s.name}" class="season-img">
+                        <div class="season-content">
+                            <h3 class="season-name">${s.name}</h3>
+                            <div class="season-months">${s.months}</div>
+                            <p>${s.description}</p>
+                            <br>
+                            <strong>Best Regions:</strong> ${s.bestRegions.join(', ')}
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p>No seasons info.</p>';
+            }
+        });
+    </script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>

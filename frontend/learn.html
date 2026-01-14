@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn & Preserve | Heritage of Tamil Nadu</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .page-header {
+            margin-top: var(--header-height);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://loremflickr.com/1920/600/ancient,library?lock=learn_hero');
+            background-size: cover;
+            background-position: center;
+            color: var(--color-white);
+            padding: var(--spacing-2xl) 0;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-md);
+        }
+        .page-header p {
+            font-size: var(--text-xl);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .breadcrumb-nav {
+            padding: var(--spacing-md) 0;
+            background-color: var(--color-stone-light);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--color-deep-green);
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .back-link:hover {
+            color: var(--color-bronze);
+        }
+        .back-link::before {
+            content: '←';
+            margin-right: var(--spacing-xs);
+            font-size: 1.2rem;
+        }
+        .content-section {
+            padding: var(--spacing-2xl) 0;
+        }
+        .content-section:nth-child(even) {
+            background-color: var(--color-stone-light);
+        }
+        .topic-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-2xl);
+            align-items: center;
+        }
+        @media (min-width: 768px) {
+            .topic-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .topic-grid.reverse .text-col {
+                order: 2;
+            }
+            .topic-grid.reverse .img-col {
+                order: 1;
+            }
+        }
+        .topic-img {
+            width: 100%;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+        }
+        .topic-title {
+            font-size: var(--text-2xl);
+            color: var(--color-deep-green);
+            margin-bottom: var(--spacing-md);
+        }
+        .topic-text {
+            line-height: 1.8;
+            color: var(--color-text-body);
+            margin-bottom: var(--spacing-md);
+        }
+        .preservation-card {
+            background: var(--color-deep-green);
+            color: var(--color-white);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin-top: var(--spacing-xl);
+        }
+        .preservation-card h3 {
+            color: var(--color-bronze);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--text-xl);
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="map.html">Map</a>
+                <a href="places.html">Places</a>
+                <a href="trails.html">Trails</a>
+                <a href="learn.html" class="active">Learn</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <div class="page-header">
+        <div class="container">
+            <h1>Learn & Preserve</h1>
+            <p>Dive deep into the rich tapestry of Tamil history, art, and culture.</p>
+        </div>
+    </div>
+    <div class="breadcrumb-nav">
+        <div class="container">
+            <a href="index.html" class="back-link">Back to Home</a>
+        </div>
+    </div>
+    <section class="content-section">
+        <div class="container">
+            <div class="topic-grid">
+                <div class="text-col">
+                    <h2 class="topic-title">Dravidian Architecture</h2>
+                    <p class="topic-text">
+                        The skyline of Tamil Nadu is dominated by the towering GOPURAMS (gateway towers) of its temples.
+                        Dravidian architecture, characterized by pyramid-shaped towers, intricate stone carvings, and
+                        vast pillared halls,
+                        reached its zenith under the Chola dynasty.
+                    </p>
+                    <p class="topic-text">
+                        The <strong>Brihadeeswarar Temple</strong> in Thanjavur is a prime example, built entirely of
+                        granite
+                        with a Vimana (main tower) that casts no shadow at noon.
+                    </p>
+                </div>
+                <div class="img-col">
+                    <img src="https://loremflickr.com/800/600/temple,architecture?lock=learn1"
+                        alt="Dravidian Architecture" class="topic-img">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content-section">
+        <div class="container">
+            <div class="topic-grid reverse">
+                <div class="text-col">
+                    <h2 class="topic-title">The Classical Language: Tamil</h2>
+                    <p class="topic-text">
+                        Tamil is one of the longest-surviving classical languages in the world. With a history spanning
+                        over two millennia,
+                        its literature is vast and varied. The <strong>Thirukkural</strong>, written by Thiruvalluvar,
+                        offers wisdom on ethics,
+                        politics, and love that remains relevant today.
+                    </p>
+                    <p class="topic-text">
+                        In 2004, Tamil was the first Indian language to be declared a Classical Language by the
+                        Government of India.
+                    </p>
+                </div>
+                <div class="img-col">
+                    <img src="https://loremflickr.com/800/600/book,calligraphy?lock=learn2" alt="Tamil Literature"
+                        class="topic-img">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content-section">
+        <div class="container">
+            <div class="topic-grid">
+                <div class="text-col">
+                    <h2 class="topic-title">Living Arts: Music & Dance</h2>
+                    <p class="topic-text">
+                        <strong>Bharatanatyam</strong>, a major genre of Indian classical dance that originated in the
+                        temples of Tamil Nadu,
+                        is known for its grace, purity, tenderness, and sculpturesque poses.
+                    </p>
+                    <p class="topic-text">
+                        <strong>Carnatic Music</strong> is the classical music system of the South, deeply rooted in
+                        devotion and precision.
+                        The annual Margazhi music season in Chennai is the world's largest cultural festival.
+                    </p>
+                </div>
+                <div class="img-col">
+                    <img src="https://loremflickr.com/800/600/dance,india?lock=learn3" alt="Bharatanatyam"
+                        class="topic-img">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Preservation Efforts</h2>
+            <div class="preservation-card">
+                <h3>Become a Heritage Keeper</h3>
+                <p style="margin-bottom: 2rem;">
+                    Our heritage is our identity. Help us preserve it for future generations.
+                    Avoid littering at monument sites, respect the sanctity of temples, and report any damage to the
+                    authorities.
+                </p>
+                <a href="contact.html" class="btn btn-outline"
+                    style="border-color: var(--color-bronze); color: var(--color-bronze);">Join Volunteer Group</a>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+                <br>
+                <a href="#">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>

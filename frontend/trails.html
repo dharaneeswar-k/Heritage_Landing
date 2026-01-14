@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Trails | Heritage of Tamil Nadu</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .page-header {
+            margin-top: var(--header-height);
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .trails-container {
+            padding: var(--spacing-xl) 0;
+        }
+        .trail-card {
+            display: flex;
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--spacing-lg);
+            flex-direction: column;
+        }
+        @media (min-width: 768px) {
+            .trail-card {
+                flex-direction: row;
+            }
+        }
+        .trail-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        @media (min-width: 768px) {
+            .trail-img {
+                width: 40%;
+                height: auto;
+            }
+        }
+        .trail-content {
+            padding: var(--spacing-md);
+            width: 100%;
+        }
+        .trail-title {
+            font-size: var(--text-xl);
+            color: var(--color-deep-green);
+            margin-bottom: var(--spacing-xs);
+        }
+        .trail-meta {
+            font-size: var(--text-sm);
+            color: var(--color-bronze);
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+        }
+        .trail-steps {
+            margin-top: var(--spacing-md);
+            padding-left: var(--spacing-md);
+            border-left: 2px solid var(--color-stone-medium);
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="map.html">Map</a>
+                <a href="places.html">Places</a>
+                <a href="trails.html" class="active">Trails</a>
+                <a href="learn.html">Learn</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <div class="page-header">
+        <div class="container">
+            <h1>Curated Heritage Trails</h1>
+            <p>Walk through history with our designed experiences.</p>
+        </div>
+    </div>
+    <section class="trails-container">
+        <div class="container" id="trailsList">
+            <p>Loading trails...</p>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const trails = await HeritageAPI.getTrails();
+            const container = document.getElementById('trailsList');
+            if (trails && trails.length > 0) {
+                container.innerHTML = trails.map(trail => `
+                    <div class="trail-card">
+                        <img src="${trail.image || 'https://loremflickr.com/600/400/nature,trail?lock=98'}" alt="${trail.title}" class="trail-img">
+                        <div class="trail-content">
+                            <h3 class="trail-title">${trail.title}</h3>
+                            <div class="trail-meta">${trail.duration} • ${trail.season} • ${trail.theme}</div>
+                            <p>${trail.description}</p>
+                            <div class="trail-steps">
+                                <strong>Stops:</strong>
+                                ${trail.places.map(p => `<span>${p.name}</span>`).join(' → ')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p>No trails found.</p>';
+            }
+        });
+    </script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>

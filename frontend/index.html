@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage of Tamil Nadu | Official Portal</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .hero {
+            height: 90vh;
+            background-color: var(--color-deep-green-dark);
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            margin-top: var(--header-height);
+            overflow: hidden;
+        }
+        .hero-slides-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out, transform 6s ease;
+            transform: scale(1);
+        }
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            padding: 0 var(--spacing-md);
+        }
+        .hero-content h1 {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--spacing-md);
+            color: var(--color-white);
+            letter-spacing: 0.1em;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero-tagline {
+            font-size: var(--text-xl);
+            font-family: var(--font-body);
+            font-style: italic;
+            margin-bottom: var(--spacing-lg);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .discovery {
+            padding: var(--spacing-2xl) 0;
+            background-color: var(--color-white);
+        }
+        .discovery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+        .card {
+            background: var(--color-stone-light);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        .card h3 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-bronze);
+        }
+        .categories {
+            padding: var(--spacing-2xl) 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--text-3xl);
+            color: var(--color-deep-green);
+        }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+        .cat-item {
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+            padding: var(--spacing-lg);
+            text-align: center;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-heading);
+            transition: background 0.3s;
+        }
+        .cat-item:hover {
+            background-color: var(--color-bronze);
+        }
+        .featured-places {
+            padding: var(--spacing-2xl) 0;
+            background-color: var(--color-white);
+        }
+        .place-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        .place-card {
+            background: var(--color-stone-light);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .place-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .place-content {
+            padding: var(--spacing-md);
+        }
+        .place-title {
+            font-size: var(--text-lg);
+            margin-bottom: var(--spacing-xs);
+        }
+        .place-meta {
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-sm);
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="map.html">Map</a>
+                <a href="places.html">Places</a>
+                <a href="trails.html">Trails</a>
+                <a href="learn.html">Learn</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <section class="hero" id="heroCarousel">
+        <div class="hero-slides-container" id="heroSlides">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Enchanting Tamil Nadu</h1>
+            <p class="hero-tagline">Where Stories are Etched in Stone</p>
+            <a href="places.html" class="btn btn-primary">Explore Heritage</a>
+        </div>
+    </section>
+    <section class="content-intro">
+        <div class="container">
+            <h2 class="section-title">The Soul of the South</h2>
+            <p>"Tamil Nadu is not just a destination; it is an experience of living history. From the towering gopurams
+                that touch the sky to the rhythmic beats of Bharatanatyam, every corner of this land tells a story that
+                is thousands of years old. Come, immerse yourself in a culture that celebrates art, devotion, and
+                hospitality."</p>
+        </div>
+    </section>
+    <section class="content-split">
+        <div class="container split-wrapper">
+            <div class="split-text">
+                <h2>Living Traditions</h2>
+                <p>The air in Tamil Nadu resonates with the sound of Carnatic music and the bells of Bharatanatyam
+                    dancers. This classical dance form, originating in the temples of Tamil Nadu, is a divine expression
+                    of emotion, rhythm, and storytelling. Festivals like Margazhi transform the state into a massive
+                    cultural stage.</p>
+                <br>
+                <a href="events.html" class="btn btn-outline">See Festivals</a>
+            </div>
+            <div class="split-img">
+                <img src="https://loremflickr.com/800/600/dance,india?lock=culture1" alt="Bharatanatyam Dancer">
+            </div>
+        </div>
+    </section>
+    <section class="content-split">
+        <div class="container split-wrapper reverse">
+            <div class="split-text">
+                <h2>Culinary Heritage</h2>
+                <p>No visit to Tamil Nadu is complete without savoring its legendary cuisine. From the spicy, aromatic
+                    dishes of Chettinad to the humble yet delicious Idli and Sambar, the flavors are as diverse as the
+                    landscape. Finish every meal with a frothy tumbler of authentic Filter Coffee.</p>
+                <br>
+                <a href="cuisine.html" class="btn btn-outline">Discover Tastes</a>
+            </div>
+            <div class="split-img">
+                <img src="https://loremflickr.com/800/600/indian,food?lock=food1" alt="Chettinad Cuisine">
+            </div>
+        </div>
+    </section>
+    <section class="parallax-strip"
+        style="background-image: url('https://loremflickr.com/1920/800/nature,mountain?lock=parallax1');">
+        <div class="parallax-overlay">
+            <h2>"A Journey of a Thousand Miles Begins with a Single Step."</h2>
+        </div>
+    </section>
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <h3>3000+</h3>
+                <p>Years of History</p>
+            </div>
+            <div class="stat-item">
+                <h3>33,000</h3>
+                <p>Temples</p>
+            </div>
+            <div class="stat-item">
+                <h3>1,076 km</h3>
+                <p>Coastline</p>
+            </div>
+            <div class="stat-item">
+                <h3>8</h3>
+                <p>UNESCO Sites</p>
+            </div>
+        </div>
+    </section>
+    <section class="discovery">
+        <div class="container">
+            <h2 class="section-title">Discover</h2>
+            <div class="discovery-grid">
+                <div class="card" onclick="window.location.href='best-time.html'">
+                    <h3>Best Season Now</h3>
+                    <p id="currentSeason">Loading...</p>
+                </div>
+                <div class="card">
+                    <h3>Top Heritage Places</h3>
+                    <p>Temples & Forts</p>
+                </div>
+                <div class="card">
+                    <h3>Popular Trails</h3>
+                    <p>Curated Journeys</p>
+                </div>
+                <div class="card">
+                    <h3>Festivals</h3>
+                    <p>Living Culture</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="featured-places">
+        <div class="container">
+            <h2 class="section-title">Featured Destinations</h2>
+            <div class="place-grid" id="featuredPlacesGrid">
+                <p>Loading heritage places...</p>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+                <br>
+                <a href="#">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const places = await HeritageAPI.getFeaturedPlaces();
+            const grid = document.getElementById('featuredPlacesGrid');
+            if (places && places.length > 0) {
+                grid.innerHTML = places.map(place => `
+                    <div class="place-card">
+                        <img src="${place.images[0] || 'https://loremflickr.com/400/300/temple?lock=99'}" alt="${place.name}" class="place-img">
+                        <div class="place-content">
+                            <h3 class="place-title">${place.name}</h3>
+                            <p class="place-meta">${place.region} | ${place.category}</p>
+                            <a href="places.html?id=${place._id}" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.5rem 1rem;">View Details</a>
+                        </div>
+                    </div>
+                 `).join('');
+            } else {
+                grid.innerHTML = '<p>No featured places found.</p>';
+            }
+            const month = new Date().getMonth(); 
+            let season = 'Winter';
+            if (month >= 3 && month <= 5) season = 'Summer';
+            if (month >= 6 && month <= 8) season = 'Monsoon';
+            document.getElementById('currentSeason').textContent = season;
+        });
+        const heroImages = [
+            'https://images.unsplash.com/photo-1728439910074-403de2635d4e?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', 
+            'https://loremflickr.com/1920/1080/thanjavur?lock=hero2',
+            'https://loremflickr.com/1920/1080/temple,india?lock=hero', 
+            'https://images.unsplash.com/photo-1767358603377-ac96bb38a99d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGthbm5peWFrdW1hcml8ZW58MHx8MHx8fDA%3D'  
+        ];
+        const slidesContainer = document.getElementById('heroSlides');
+        heroImages.forEach((imgUrl, index) => {
+            const slide = document.createElement('div');
+            slide.className = `hero-slide ${index === 0 ? 'active' : ''}`;
+            slide.style.backgroundImage = `url('${imgUrl}')`;
+            slidesContainer.appendChild(slide);
+        });
+        let currentSlideIdx = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const TOTAL_SLIDES = slides.length;
+        setInterval(() => {
+            slides[currentSlideIdx].classList.remove('active');
+            currentSlideIdx = (currentSlideIdx + 1) % TOTAL_SLIDES;
+            slides[currentSlideIdx].classList.add('active');
+        }, 5000); 
+    </script>
+    <script src="assets/js/chatbot.js"></script>
+</body>
+</html>

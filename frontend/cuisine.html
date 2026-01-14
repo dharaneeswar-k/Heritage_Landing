@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culinary Heritage | Heritage of Tamil Nadu</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .page-header {
+            margin-top: var(--header-height);
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            padding: var(--spacing-2xl) 0;
+        }
+        .food-item {
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .food-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .food-content {
+            padding: var(--spacing-lg);
+        }
+        .food-title {
+            font-size: var(--text-xl);
+            color: var(--color-deep-green);
+            margin-bottom: var(--spacing-sm);
+        }
+        .coffee-section {
+            background-color: var(--color-stone-light);
+            padding: var(--spacing-2xl) 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="map.html">Map</a>
+                <a href="places.html">Places</a>
+                <a href="trails.html">Trails</a>
+                <a href="learn.html">Learn</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <div class="page-header">
+        <div class="container">
+            <h1>Culinary Heritage</h1>
+            <p>A fastidious journey through flavors, spices, and tradition.</p>
+        </div>
+    </div>
+    <section class="container">
+        <div class="food-grid">
+            <div class="food-item">
+                <img src="https://loremflickr.com/600/400/idli,sambar?lock=food2" alt="Idli Sambar" class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">The Breakfast of Champions</h3>
+                    <p>Start your day with steaming hot <strong>Idlis</strong> (steamed rice cakes) and crispy
+                        <strong>Dosas</strong>, served with aromatic Sambar and an array of chutneys (coconut, tomato,
+                        mint).
+                    </p>
+                </div>
+            </div>
+            <div class="food-item">
+                <img src="https://loremflickr.com/600/400/curry,chicken?lock=food3" alt="Chettinad Chicken"
+                    class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Chettinad Cuisine</h3>
+                    <p>Hailing from the Karaikudi region, this cuisine is famous for its use of black pepper, coriander,
+                        and fresh toasted spices. Try the <strong>Chettinad Chicken</strong> or the spicy <strong>Meen
+                            Kuzhambu</strong> (Fish Curry).</p>
+                </div>
+            </div>
+            <div class="food-item">
+                <img src="https://loremflickr.com/600/400/rice,leaf?lock=food4" alt="Banana Leaf Meal" class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">The Banana Leaf Feast</h3>
+                    <p>Experience the traditional <strong>Virundhu</strong>, where a multi-course meal is served on a
+                        banana leaf. It includes rice, paruppu, rasam, kootu, poriyal, appetizers, and sweet payasam.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <h2 class="section-title" style="margin-top: 3rem;">Lunch & Dinner Favorites</h2>
+        <div class="food-grid">
+            <div class="food-item">
+                <img src="https://loremflickr.com/600/400/biryani,indian?lock=food5" alt="Dindigul Biryani"
+                    class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Dindigul Thalappakatti Biryani</h3>
+                    <p>A legendary rice dish made with Seeraga Samba rice, tender meat, and a secretive blend of spices.
+                        Best enjoyed with onion raita and brinjal curry.</p>
+                </div>
+            </div>
+            <div class="food-item">
+                <img src="https://loremflickr.com/600/400/parotta,curry?lock=food6" alt="Kothu Parotta"
+                    class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Chennai Kothu Parotta</h3>
+                    <p>A dazzling street food spectacle! Flaky parottas are shredded and stir-fried on a hot griddle
+                        with eggs, meat, and spicy salna. The rhythmic sound of the metal spatulas is music to a
+                        foodie's ears.</p>
+                </div>
+            </div>
+            <div class="food-item">
+                <img src="https://loremflickr.com/600/400/vada,indian?lock=food7" alt="Medhu Vada" class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Crispy Medhu Vada</h3>
+                    <p>The perfect savory donut. Made from spiced urad dal batter and deep-fried to golden perfection.
+                        Crispy on the outside, fluffy on the inside.</p>
+                </div>
+            </div>
+        </div>
+        <h2 class="section-title" style="margin-top: 3rem;">Sweet Endings</h2>
+        <div class="food-grid">
+            <div class="food-item">
+                <img src="https://loremflickr.com/600/400/sweet,mysorepak?lock=food8" alt="Mysore Pak" class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Sri Krishna Mysore Pak</h3>
+                    <p>A melt-in-the-mouth delicacy made from gram flour, mountains of ghee, and sugar. It's not just a
+                        sweet; it's an emotion.</p>
+                </div>
+            </div>
+            <div class="food-item">
+                <img src="https://loremflickr.com/600/400/sweet,halwa?lock=food9" alt="Tirunelveli Halwa"
+                    class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Tirunelveli Halwa</h3>
+                    <p>A dark, glossy, jelly-like wheat halwa that slides down your throat. Made with Thamirabarani
+                        river water, which is said to give it its unique taste.</p>
+                </div>
+            </div>
+            <div class="food-item">
+                <img src="https://loremflickr.com/600/400/sweet,payasam?lock=food10" alt="Pal Payasam" class="food-img">
+                <div class="food-content">
+                    <h3 class="food-title">Pal Payasam</h3>
+                    <p>A creamy rice pudding slowed-cooked in milk and sugar, garnished with roasted cashews and
+                        raisins. A must-have at every wedding feast.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="coffee-section">
+        <div class="container">
+            <h2 style="margin-bottom: 2rem;">Kumbakonam Degree Coffee</h2>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2rem;">
+                <img src="https://loremflickr.com/400/400/coffee,indian?lock=coffee1" alt="Filter Coffee"
+                    style="border-radius: 50%; width: 250px; height: 250px; object-fit: cover; border: 5px solid var(--color-bronze);">
+                <p style="max-width: 600px; line-height: 1.8;">
+                    No meal is complete without a tumbler of "Degree Coffee". The beans are roasted to perfection,
+                    ground fresh, and brewed in a traditional metal filter. It is served with frothy hot milk and plenty
+                    of sugar.
+                </p>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+                <br>
+                <a href="#">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>

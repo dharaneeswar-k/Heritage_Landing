@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | HCMS</title>
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <style>
+        .hcms-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: var(--color-deep-green-dark);
+            color: var(--color-white);
+            padding: var(--spacing-lg);
+            flex-shrink: 0;
+        }
+        .sidebar h3 {
+            color: var(--color-bronze);
+            margin-bottom: var(--spacing-xl);
+            font-size: var(--text-lg);
+        }
+        .menu-item {
+            display: block;
+            padding: var(--spacing-sm);
+            color: var(--color-stone-medium);
+            text-decoration: none;
+            margin-bottom: var(--spacing-xs);
+            border-radius: var(--radius-sm);
+        }
+        .menu-item:hover,
+        .menu-item.active {
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+        }
+        .main-content {
+            flex-grow: 1;
+            padding: var(--spacing-xl);
+            background-color: var(--color-stone-light);
+        }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            border-bottom: 1px solid var(--color-stone-medium);
+            padding-bottom: var(--spacing-md);
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        .stat-card {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-number {
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            color: var(--color-bronze);
+        }
+        .action-needed {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-md);
+        }
+    </style>
+</head>
+<body>
+    <div class="hcms-layout">
+        <aside class="sidebar">
+            <h3>HCMS Portal</h3>
+            <nav>
+                <a href="dashboard.html" class="menu-item active">Dashboard</a>
+                <a href="manage-places.html" class="menu-item">Manage Places</a>
+                <a href="manage-trails.html" class="menu-item">Manage Trails</a>
+                <a href="manage-events.html" class="menu-item">Manage Events</a>
+                <a href="#" class="menu-item" onclick="HCMS.logout()">Logout</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="header-bar">
+                <h2>System Overview</h2>
+                <span>Welcome, <b id="userRole">Admin</b></span>
+            </div>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <p>Total Heritage Places</p>
+                    <div class="stat-number">5</div>
+                </div>
+                <div class="stat-card">
+                    <p>Active Trails</p>
+                    <div class="stat-number">2</div>
+                </div>
+                <div class="stat-card">
+                    <p>Upcoming Events</p>
+                    <div class="stat-number">2</div>
+                </div>
+            </div>
+            <div class="action-needed">
+                <h3>Quick Actions</h3>
+                <br>
+                <button class="btn btn-primary" onclick="window.location.href='manage-places.html'">Add New
+                    Place</button>
+                <button class="btn btn-outline" style="margin-left: 1rem;"
+                    onclick="window.location.href='manage-seasons.html'">Update Seasons</button>
+            </div>
+        </main>
+    </div>
+    <script src="../assets/js/hcms.js"></script>
+    <script>
+        const token = HCMS.getToken();
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+        const role = localStorage.getItem('role');
+        document.getElementById('userRole').textContent = role ? role.toUpperCase() : 'USER';
+    </script>
+</body>
+</html>

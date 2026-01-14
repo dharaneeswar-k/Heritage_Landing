@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Events | HCMS</title>
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <style>
+        .hcms-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: var(--color-deep-green-dark);
+            color: var(--color-white);
+            padding: var(--spacing-lg);
+            flex-shrink: 0;
+        }
+        .sidebar h3 {
+            color: var(--color-bronze);
+            margin-bottom: var(--spacing-xl);
+            font-size: var(--text-lg);
+        }
+        .menu-item {
+            display: block;
+            padding: var(--spacing-sm);
+            color: var(--color-stone-medium);
+            text-decoration: none;
+            margin-bottom: var(--spacing-xs);
+            border-radius: var(--radius-sm);
+        }
+        .menu-item:hover,
+        .menu-item.active {
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+        }
+        .main-content {
+            flex-grow: 1;
+            padding: var(--spacing-xl);
+            background-color: var(--color-stone-light);
+        }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            border-bottom: 1px solid var(--color-stone-medium);
+            padding-bottom: var(--spacing-md);
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .data-table th {
+            background-color: var(--color-deep-green);
+            color: white;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 500px;
+            max-width: 90%;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="hcms-layout">
+        <aside class="sidebar">
+            <h3>HCMS Portal</h3>
+            <nav>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="manage-places.html" class="menu-item">Manage Places</a>
+                <a href="manage-trails.html" class="menu-item">Manage Trails</a>
+                <a href="manage-events.html" class="menu-item active">Manage Events</a>
+                <a href="#" class="menu-item" onclick="HCMS.logout()">Logout</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="header-bar">
+                <h2>Manage Events</h2>
+                <button class="btn btn-primary" onclick="openModal()">+ Add New Event</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Month</th>
+                        <th>Location</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="eventsTableBody"></tbody>
+            </table>
+        </main>
+    </div>
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Add New Event</h3>
+            <form id="eventForm">
+                <input type="hidden" id="eId"> 
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="eName" required>
+                </div>
+                <div class="form-group">
+                    <label>Month</label>
+                    <input type="text" id="eMonth" placeholder="e.g. December - January" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="eLoc" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="eDesc" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="eImage" placeholder="https://...">
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="../assets/js/hcms.js"></script>
+    <script>
+        if (!HCMS.getToken()) window.location.href = 'login.html';
+        let eventsData = []; 
+        async function loadEvents() {
+            const events = await HCMS.getProtected('/events');
+            if (events) {
+                eventsData = events; 
+                const tbody = document.getElementById('eventsTableBody');
+                tbody.innerHTML = '';
+                events.forEach(e => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${e.title}</td>
+                        <td>${e.month || ''}</td>
+                        <td>${e.location || ''}</td>
+                        <td>
+                            <button class="btn btn-outline" style="padding: 2px 8px; font-size: 0.8rem; margin-right: 5px;" onclick="editEvent('${e._id}')">Edit</button>
+                            <button class="btn btn-outline" style="padding: 2px 8px; font-size: 0.8rem; border-color: red; color: red;" onclick="deleteEvent('${e._id}')">Delete</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+        const modal = document.getElementById('eventModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const eventForm = document.getElementById('eventForm');
+        function openModal(isEdit = false) {
+            modal.classList.add('active');
+            modalTitle.textContent = isEdit ? 'Edit Event' : 'Add New Event';
+            if (!isEdit) {
+                eventForm.reset();
+                document.getElementById('eId').value = '';
+            }
+        }
+        function closeModal() { modal.classList.remove('active'); }
+        function editEvent(id) {
+            const event = eventsData.find(e => e._id === id);
+            if (event) {
+                document.getElementById('eId').value = event._id;
+                document.getElementById('eName').value = event.title;
+                document.getElementById('eMonth').value = event.month || '';
+                document.getElementById('eLoc').value = event.location || '';
+                document.getElementById('eDesc').value = event.description || '';
+                document.getElementById('eImage').value = (event.images && event.images[0]) || event.image || ''; 
+                openModal(true);
+            }
+        }
+        document.getElementById('eventForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('eId').value;
+            const data = {
+                title: document.getElementById('eName').value,
+                month: document.getElementById('eMonth').value,
+                location: document.getElementById('eLoc').value,
+                description: document.getElementById('eDesc').value,
+                image: document.getElementById('eImage').value,
+                images: [document.getElementById('eImage').value] 
+            };
+            let res;
+            if (id) {
+                res = await HCMS.updateEvent(id, data);
+            } else {
+                res = await HCMS.createEvent(data);
+            }
+            if (res && res._id) {
+                alert(id ? 'Event Updated!' : 'Event Added!');
+                closeModal();
+                loadEvents();
+                if (!id) e.target.reset();
+            } else { alert('Error saving event'); }
+        });
+        async function deleteEvent(id) {
+            if (confirm('Delete event?')) {
+                await HCMS.deleteEvent(id);
+                loadEvents();
+            }
+        }
+        loadEvents();
+    </script>
+</body>
+</html>

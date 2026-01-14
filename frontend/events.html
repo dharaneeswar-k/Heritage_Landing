@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festivals & Events | Heritage of Tamil Nadu</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .page-header {
+            margin-top: var(--header-height);
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .events-container {
+            padding: var(--spacing-xl) 0;
+        }
+        .event-card {
+            display: flex;
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--spacing-lg);
+            border-left: 5px solid var(--color-bronze);
+        }
+        .event-date-box {
+            background-color: var(--color-stone-light);
+            padding: var(--spacing-md);
+            text-align: center;
+            min-width: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid var(--color-stone-medium);
+        }
+        .event-day {
+            font-size: var(--text-2xl);
+            font-weight: bold;
+            color: var(--color-deep-green);
+        }
+        .event-month {
+            text-transform: uppercase;
+            font-size: var(--text-sm);
+            letter-spacing: 1px;
+        }
+        .event-details {
+            padding: var(--spacing-md);
+            flex-grow: 1;
+        }
+        .event-title {
+            font-size: var(--text-xl);
+            margin-bottom: var(--spacing-xs);
+        }
+        .event-location {
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="map.html">Map</a>
+                <a href="places.html">Places</a>
+                <a href="trails.html">Trails</a>
+                <a href="learn.html">Learn</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <section class="hero"
+        style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://loremflickr.com/1920/1080/festival,fire?lock=eventHero'); height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white;">
+        <div class="hero-content">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Festivals of Tamil Nadu</h1>
+            <p class="hero-tagline" style="font-size: 1.5rem; font-style: italic;">A Celebration of Faith, Art, and
+                Harvest</p>
+        </div>
+    </section>
+    <section class="content-intro">
+        <div class="container">
+            <h2 class="section-title">The Land of Festivities</h2>
+            <p>"In Tamil Nadu, every month brings a reason to celebrate. Festivals here are not just rituals; they are a
+                vibrant explosion of colors, music, dance, and community spirit. From the harvest gratitude of Pongal to
+                the divine processions of temple gods, experience a culture that rejoices in every aspect of life."</p>
+        </div>
+    </section>
+    <section class="content-split">
+        <div class="container split-wrapper">
+            <div class="split-text">
+                <h2>Pongal: The Harvest Festival</h2>
+                <div class="highlight-box" style="margin: 1rem 0;">
+                    <strong>Month: January (Thai)</strong>
+                </div>
+                <p>The most important festival of Tamils, celebrated over four days to thank the Sun God, nature, and
+                    farm animals. It marks the beginning of the sun's northward journey (Uttarayan).</p>
+                <ul style="margin-top: 1rem; list-style-type: disc; padding-left: 1.5rem; line-height: 1.6;">
+                    <li><strong>Bhogi:</strong> Burning old belongings to embrace the new.</li>
+                    <li><strong>Thai Pongal:</strong> Boiling fresh rice in clay pots with turmeric.</li>
+                    <li><strong>Mattu Pongal:</strong> Worshiping cattle.</li>
+                    <li><strong>Kaanum Pongal:</strong> Family outings and reunions.</li>
+                </ul>
+            </div>
+            <div class="split-img">
+                <img src="https://loremflickr.com/800/600/pongal,pot?lock=pongal" alt="Pongal Cooking">
+            </div>
+        </div>
+    </section>
+    <section class="content-split">
+        <div class="container split-wrapper reverse">
+            <div class="split-text">
+                <h2>Karthigai Deepam</h2>
+                <div class="highlight-box" style="margin: 1rem 0;">
+                    <strong>Month: November/December (Karthigai)</strong>
+                </div>
+                <p>The "Festival of Lights" for Tamils, older even than Deepavali in local tradition. Rows of clay oil
+                    lamps (Agal Vilakku) are lit in every home to ward off darkness.</p>
+                <p>The highlight is the lighting of the massive <strong>Maha Deepam</strong> atop the holy hill of
+                    Tiruvannamalai, visible for kilometers around, symbolizing Shiva as an infinite column of fire.</p>
+            </div>
+            <div class="split-img">
+                <img src="https://loremflickr.com/800/600/lamp,light?lock=deepam" alt="Karthigai Lamps">
+            </div>
+        </div>
+    </section>
+    <section class="content-section" style="background-color: var(--color-stone-light);">
+        <div class="container">
+            <h2 class="section-title">Temple Processions</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <img src="https://loremflickr.com/400/300/chariot,temple?lock=fest1" alt="Chithirai Festival"
+                        class="feature-img">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Chithirai Festival</h3>
+                        <p><strong>Madurai | April</strong><br>A grand re-enactment of the wedding of Goddess Meenakshi.
+                            The procession of Lord Kallazhagar entering the Vaigai river is a spectacle witnessed by
+                            millions.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <img src="https://loremflickr.com/400/300/float,water?lock=fest2" alt="Teppam Festival"
+                        class="feature-img">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Teppam (Float) Festival</h3>
+                        <p><strong>Chennai / Madurai | Jan/Feb</strong><br>Deities are taken on a beautifully decorated
+                            float in the temple tank, accompanied by music and chanting under the moonlight.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <img src="https://loremflickr.com/400/300/god,procession?lock=fest3" alt="Arubathimoovar"
+                        class="feature-img">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Arubathimoovar</h3>
+                        <p><strong>Mylapore, Chennai | March</strong><br>Part of the Panguni Uthiram festival at
+                            Kapaleeshwarar Temple, honoring the 63 Nayanar saints in a grand street procession.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="content-split">
+        <div class="container split-wrapper">
+            <div class="split-text">
+                <h2>The Season of Music & Dance</h2>
+                <div class="highlight-box" style="margin: 1rem 0;">
+                    <strong>Month: December (Margazhi)</strong>
+                </div>
+                <p>Chennai hosts one of the world's largest cultural events—the <strong>December Music Season</strong>.
+                    Over 2,000 concerts of Carnatic music and Bharatanatyam dance performances take place across the
+                    city.</p>
+                <br>
+                <p>Simultaneously, the <strong>Mamallapuram Dance Festival</strong> showcases classical dances against
+                    the backdrop of ancient rock-cut sculptures.</p>
+            </div>
+            <div class="split-img">
+                <img src="https://loremflickr.com/800/600/concert,indian?lock=music" alt="Carnatic Concert">
+            </div>
+        </div>
+    </section>
+    <section class="events-container">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events Calendar</h2>
+            <div id="eventsList">
+                <p>Loading events...</p>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+                <br>
+                <a href="#">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const events = await HeritageAPI.getEvents();
+            const container = document.getElementById('eventsList');
+            if (events && events.length > 0) {
+                container.innerHTML = events.map(event => {
+                    const date = new Date(event.date);
+                    const day = date.getDate();
+                    const month = date.toLocaleString('default', { month: 'short' });
+                    return `
+                    <div class="event-card">
+                        <div class="event-date-box">
+                            <span class="event-day">${day}</span>
+                            <span class="event-month">${month}</span>
+                        </div>
+                        <div class="event-details">
+                            <h3 class="event-title">${event.title}</h3>
+                            <div class="event-location">${event.location} | ${event.type}</div>
+                            <p>${event.description}</p>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            } else {
+                container.innerHTML = '<p>No upcoming events.</p>';
+            }
+        });
+    </script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>
