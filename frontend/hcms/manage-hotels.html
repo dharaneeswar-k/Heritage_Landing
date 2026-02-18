@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Hotels | HCMS</title>
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+</head>
+<body>
+    <div class="hcms-layout">
+        <aside class="sidebar">
+            <h3>HCMS Portal</h3>
+            <nav>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="manage-places.html" class="menu-item">Manage Places</a>
+                <a href="manage-hotels.html" class="menu-item active">Manage Hotels</a>
+                <a href="manage-trails.html" class="menu-item">Manage Trails</a>
+                <a href="manage-events.html" class="menu-item">Manage Events</a>
+                <a href="manage-seasons.html" class="menu-item">Manage Seasons</a>
+                <a href="manage-bookings.html" class="menu-item">Manage Bookings</a>
+                <a href="#" class="menu-item" onclick="HCMS.logout()">Logout</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="header-bar">
+                <h2>Manage Hotels</h2>
+                <button class="btn btn-primary" onclick="openModal()">+ Add New Hotel</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Hotel Name</th>
+                        <th>Location (Place)</th>
+                        <th>Price / Night</th>
+                        <th>Rating</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="hotelsTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center; padding: 2rem;">Loading hotels...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+    <div id="hotelModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle"
+                style="color: var(--color-deep-green); margin-bottom: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">
+                Add New Hotel</h3>
+            <form id="hotelForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Hotel Name</label>
+                        <input type="text" id="hName" required placeholder="e.g. Royal Heritage Stay">
+                    </div>
+                    <div class="form-group">
+                        <label>Heritage Place</label>
+                        <select id="hPlaceId" required>
+                            <option value="">Select a Place...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" id="hPrice" required placeholder="e.g. 2500">
+                    </div>
+                    <div class="form-group">
+                        <label>Rating (0-5)</label>
+                        <input type="number" id="hRating" step="0.1" min="0" max="5" value="4.5">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="hDesc" rows="3" placeholder="Hotel description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="hImage" placeholder="https://example.com/hotel.jpg">
+                </div>
+                <div class="form-group">
+                    <label>Amenities (comma separated)</label>
+                    <input type="text" id="hAmenities" placeholder="WiFi, AC, Pool, Breakfast">
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Hotel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="../assets/js/hcms.js"></script>
+    <script>
+        if (!HCMS.checkAuth()) window.location.href = 'login.html';
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadHotels();
+            await loadPlacesDropdown();
+        });
+        async function loadHotels() {
+            const hotels = await HCMS.getAllHotels();
+            const tbody = document.getElementById('hotelsTableBody');
+            if (!hotels || hotels.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 2rem;">No hotels found.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = hotels.map(h => `
+                <tr>
+                    <td><strong>${h.name}</strong></td>
+                    <td>${h.placeId ? h.placeId.name : '<span style="color:red">Unassigned</span>'}</td>
+                    <td>₹${h.pricePerNight}</td>
+                    <td>⭐ ${h.rating}</td>
+                    <td>
+                        <button class="btn btn-outline" style="padding: 2px 8px; font-size: 0.8rem; cursor: not-allowed; opacity: 0.6;" disabled>Edit</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        async function loadPlacesDropdown() {
+            const places = await HCMS.getProtected('/places');
+            const select = document.getElementById('hPlaceId');
+            if (places) {
+                places.forEach(p => {
+                    const option = document.createElement('option');
+                    option.value = p._id;
+                    option.textContent = p.name;
+                    select.appendChild(option);
+                });
+            }
+        }
+        function openModal() {
+            document.getElementById('hotelModal').classList.add('active');
+        }
+        function closeModal() {
+            document.getElementById('hotelModal').classList.remove('active');
+        }
+        document.getElementById('hotelForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const amenitiesStr = document.getElementById('hAmenities').value;
+            const amenities = amenitiesStr.split(',').map(a => a.trim()).filter(a => a);
+            const hotelData = {
+                name: document.getElementById('hName').value,
+                placeId: document.getElementById('hPlaceId').value,
+                pricePerNight: parseFloat(document.getElementById('hPrice').value),
+                rating: parseFloat(document.getElementById('hRating').value),
+                description: document.getElementById('hDesc').value,
+                imageUrl: document.getElementById('hImage').value,
+                amenities: amenities
+            };
+            const result = await HCMS.createHotel(hotelData);
+            if (result) {
+                alert('Hotel added successfully!');
+                closeModal();
+                document.getElementById('hotelForm').reset();
+                loadHotels();
+            } else {
+                alert('Failed to add hotel.');
+            }
+        });
+    </script>
+</body>
+</html>

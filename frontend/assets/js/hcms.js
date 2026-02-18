@@ -7,6 +7,10 @@ class HCMS {
         localStorage.removeItem('role');
         window.location.href = 'login.html';
     }
+    static checkAuth() {
+        const token = this.getToken();
+        return !!token;
+    }
     static async login(username, password) {
         try {
             const response = await fetch('http://localhost:5000/api/auth/login', {
@@ -121,6 +125,47 @@ class HCMS {
         } catch (err) {
             console.error(err);
             return false;
+        }
+    }
+    static async getAllHotels() {
+        const token = this.getToken();
+        try {
+            const response = await fetch('http://localhost:5000/api/bookings', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            return await response.json();
+        } catch (err) {
+            console.error(err);
+            return [];
+        }
+    }
+    static async createHotel(hotelData) {
+        const token = this.getToken();
+        try {
+            const response = await fetch('http://localhost:5000/api/bookings/hotels', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(hotelData)
+            });
+            return await response.json();
+        } catch (err) {
+            console.error(err);
+            return null;
+        }
+    }
+    static async getAllBookings() {
+        const token = this.getToken();
+        try {
+            const response = await fetch('http://localhost:5000/api/bookings/admin/all', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            return await response.json();
+        } catch (err) {
+            console.error(err);
+            return [];
         }
     }
 }

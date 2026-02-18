@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Stay | Heritage Tamil Nadu</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            margin-top: var(--header-height);
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .hotels-container {
+            padding: var(--spacing-2xl) 0;
+            background-color: var(--color-stone-light);
+        }
+        .hotel-card {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            flex-direction: column;
+        }
+        @media (min-width: 768px) {
+            .hotel-card {
+                flex-direction: row;
+            }
+        }
+        .hotel-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        @media (min-width: 768px) {
+            .hotel-img {
+                width: 40%;
+                height: auto;
+            }
+        }
+        .hotel-content {
+            padding: var(--spacing-lg);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .hotel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+        }
+        .hotel-title {
+            font-size: var(--text-xl);
+            color: var(--color-deep-green);
+            margin-bottom: var(--spacing-xs);
+        }
+        .hotel-rating {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+        .hotel-amenities {
+            display: flex;
+            gap: 10px;
+            margin: var(--spacing-sm) 0;
+            flex-wrap: wrap;
+        }
+        .amenity-tag {
+            background: #eee;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+        .hotel-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-bronze);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-md);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="places.html">Places</a>
+                <a href="trails.html">Trails</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <div class="page-header">
+        <div class="container">
+            <h1 id="placeName">Hotels</h1>
+            <p>Find the perfect stay for your heritage journey.</p>
+        </div>
+    </div>
+    <section class="hotels-container">
+        <div class="container" id="hotelsList">
+            <p style="text-align: center;">Loading hotels...</p>
+        </div>
+    </section>
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalHotelName" style="margin-bottom: 1.5rem; color: var(--color-deep-green);">Book Your Stay</h2>
+            <form id="bookingForm">
+                <input type="hidden" id="hotelId">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="mobile" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="age" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Check In</label>
+                        <input type="date" id="checkIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Check Out</label>
+                        <input type="date" id="checkOut" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Number of Guests</label>
+                    <input type="number" id="guests" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Purpose of Visit</label>
+                    <select id="purpose">
+                        <option value="Tourism">Tourism</option>
+                        <option value="Pilgrimage">Pilgrimage</option>
+                        <option value="Research">Research</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+                <br>
+                <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/api.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const placeId = urlParams.get('placeId');
+        const modal = document.getElementById('bookingModal');
+        const closeModal = document.querySelector('.close-modal');
+        closeModal.onclick = () => modal.style.display = 'none';
+        window.onclick = (e) => {
+            if (e.target == modal) modal.style.display = 'none';
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!placeId) {
+                document.getElementById('hotelsList').innerHTML = '<p>No place selected. Please select a place first.</p>';
+                return;
+            }
+            try {
+                const place = await HeritageAPI.getPlaceById(placeId);
+                if (place) {
+                    document.getElementById('placeName').textContent = `Stays in ${place.name}`;
+                }
+            } catch (e) { console.error(e); }
+            const hotels = await HeritageAPI.getHotelsByPlace(placeId);
+            renderHotels(hotels);
+        });
+        function renderHotels(hotels) {
+            const container = document.getElementById('hotelsList');
+            if (hotels.length === 0) {
+                container.innerHTML = '<p style="text-align:center">No hotels found for this location currently.</p>';
+                return;
+            }
+            container.innerHTML = hotels.map(hotel => `
+                <div class="hotel-card">
+                    <img src="${hotel.images[0]}" alt="${hotel.name}" class="hotel-img">
+                    <div class="hotel-content">
+                        <div>
+                            <div class="hotel-header">
+                                <h3 class="hotel-title">${hotel.name}</h3>
+                                <span class="hotel-rating"><i class="fas fa-star"></i> ${hotel.rating}</span>
+                            </div>
+                            <p>${hotel.description}</p>
+                            <div class="hotel-amenities">
+                                ${hotel.amenities.map(a => `<span class="amenity-tag">${a}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                            <div class="hotel-price">₹${hotel.pricePerNight} <span style="font-size: 0.9rem; color: #666; font-weight: normal;">/ night</span></div>
+                            <button onclick="openBooking('${hotel._id}', '${hotel.name}')" class="btn btn-primary">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        window.openBooking = (hotelId, hotelName) => {
+            document.getElementById('hotelId').value = hotelId;
+            document.getElementById('modalHotelName').textContent = `Book: ${hotelName}`;
+            modal.style.display = 'flex';
+        };
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Processing...';
+            btn.disabled = true;
+            const bookingData = {
+                hotelId: document.getElementById('hotelId').value,
+                customerName: document.getElementById('customerName').value,
+                phone: document.getElementById('mobile').value,
+                age: document.getElementById('age').value,
+                email: document.getElementById('email').value,
+                checkIn: document.getElementById('checkIn').value,
+                checkOut: document.getElementById('checkOut').value,
+                guests: document.getElementById('guests').value,
+                purpose: document.getElementById('purpose').value
+            };
+            const result = await HeritageAPI.createBooking(bookingData);
+            if (result.success) {
+                alert('Booking Confirmed Successfully! We will send you an email shortly.');
+                modal.style.display = 'none';
+                e.target.reset();
+            } else {
+                alert('Booking Failed: ' + result.message);
+            }
+            btn.textContent = originalText;
+            btn.disabled = false;
+        });
+    </script>
+    <script src="assets/js/chatbot.js"></script>
+</body>
+</html>

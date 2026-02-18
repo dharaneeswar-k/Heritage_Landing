@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Details | Heritage of Tamil Nadu</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .place-header {
+            margin-top: var(--header-height);
+            background-color: var(--color-stone-light);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .place-detail-container {
+            padding: var(--spacing-xl) 0;
+        }
+        .detail-card {
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .detail-img-container {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+        .detail-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .detail-content {
+            padding: var(--spacing-xl);
+        }
+        .detail-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            color: var(--color-bronze);
+            font-weight: bold;
+            margin-bottom: var(--spacing-md);
+            text-transform: uppercase;
+            font-size: var(--text-sm);
+        }
+        .detail-title {
+            font-size: var(--text-3xl);
+            color: var(--color-deep-green);
+            margin-bottom: var(--spacing-md);
+        }
+        .detail-desc {
+            font-size: var(--text-base);
+            line-height: 1.8;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-lg);
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: var(--spacing-lg);
+            text-decoration: none;
+            color: var(--color-deep-green);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+        .loading-state,
+        .error-state {
+            text-align: center;
+            padding: var(--spacing-2xl);
+            font-size: var(--text-lg);
+        }
+        .error-state {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="map.html">Map</a>
+                <a href="places.html" class="active">Places</a>
+                <a href="trails.html">Trails</a>
+                <a href="learn.html">Learn</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <div id="placeContent">
+        <div class="loading-state">Loading place details...</div>
+    </div>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+                <br>
+                <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const placeId = params.get('id');
+            const contentDiv = document.getElementById('placeContent');
+            if (!placeId) {
+                contentDiv.innerHTML = `
+                    <div class="container error-state">
+                        <p>No place specified.</p>
+                        <a href="places.html" class="back-btn">&larr; Back to Places</a>
+                    </div>`;
+                return;
+            }
+            const place = await HeritageAPI.getPlaceById(placeId);
+            if (!place || place.msg === 'Place not found') {
+                contentDiv.innerHTML = `
+                    <div class="container error-state">
+                        <p>Place not found.</p>
+                        <a href="places.html" class="back-btn">&larr; Back to Places</a>
+                    </div>`;
+                return;
+            }
+            contentDiv.innerHTML = `
+                <div class="place-header">
+                    <div class="container">
+                        <h1>${place.name}</h1>
+                    </div>
+                </div>
+                <section class="place-detail-container">
+                    <div class="container">
+                        <div class="detail-card">
+                            <div class="detail-img-container">
+                                <img src="${place.images && place.images.length > 0 ? place.images[0] : 'https://loremflickr.com/1200/600/temple,india?lock=detail'}" alt="${place.name}" class="detail-img">
+                            </div>
+                            <div class="detail-content">
+                                <div class="detail-meta">
+                                    <span>${place.region}</span>
+                                    <span>•</span>
+                                    <span>${place.category}</span>
+                                    <a href="hotels.html?placeId=${place._id}" class="btn btn-primary" style="margin-left: auto; background-color: var(--color-bronze); border-color: var(--color-bronze);">Book Stay</a>
+                                </div>
+                                <h2 class="detail-title">About ${place.name}</h2>
+                                <div class="detail-desc">
+                                    ${place.description ? place.description.replace(/\n/g, '<br>') : 'No description available.'}
+                                </div>
+                                ${place.history ? `
+                                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--color-deep-green);">Historical Significance</h3>
+                                    <p class="detail-desc">${place.history}</p>
+                                ` : ''}
+                                <a href="places.html" class="back-btn">&larr; Back to Places List</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        });
+    </script>
+    <script src="assets/js/chatbot.js"></script>
+</body>
+</html>

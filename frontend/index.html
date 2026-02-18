@@ -301,7 +301,7 @@
                 <h4>Heritage Tamil Nadu</h4>
                 <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
                 <br>
-                <a href="#">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
+                <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
             </div>
         </div>
     </footer>
@@ -317,24 +317,24 @@
                         <div class="place-content">
                             <h3 class="place-title">${place.name}</h3>
                             <p class="place-meta">${place.region} | ${place.category}</p>
-                            <a href="places.html?id=${place._id}" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.5rem 1rem;">View Details</a>
+                             <a href="place-details.html?id=${place._id}" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.5rem 1rem;">View Details</a>
                         </div>
                     </div>
                  `).join('');
             } else {
                 grid.innerHTML = '<p>No featured places found.</p>';
             }
-            const month = new Date().getMonth(); 
+            const month = new Date().getMonth();
             let season = 'Winter';
             if (month >= 3 && month <= 5) season = 'Summer';
             if (month >= 6 && month <= 8) season = 'Monsoon';
             document.getElementById('currentSeason').textContent = season;
         });
         const heroImages = [
-            'https://images.unsplash.com/photo-1728439910074-403de2635d4e?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', 
+            'https://images.unsplash.com/photo-1728439910074-403de2635d4e?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
             'https://loremflickr.com/1920/1080/thanjavur?lock=hero2',
-            'https://loremflickr.com/1920/1080/temple,india?lock=hero', 
-            'https://images.unsplash.com/photo-1767358603377-ac96bb38a99d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGthbm5peWFrdW1hcml8ZW58MHx8MHx8fDA%3D'  
+            'https://loremflickr.com/1920/1080/temple,india?lock=hero',
+            'https://images.unsplash.com/photo-1767358603377-ac96bb38a99d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGthbm5peWFrdW1hcml8ZW58MHx8MHx8fDA%3D'
         ];
         const slidesContainer = document.getElementById('heroSlides');
         heroImages.forEach((imgUrl, index) => {

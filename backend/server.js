@@ -5,12 +5,18 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 connectDB();
 const app = express();
+const corsOptions = {
+    origin: ['http://127.0.0.1:5500', 'http://localhost:5500'],
+    credentials: true,
+    optionsSuccessStatus: 200
+};
+app.use(cors(corsOptions));
 app.use(express.json());
-app.use(cors());
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/public', require('./routes/public'));
 app.use('/api/hcms', require('./routes/hcms'));
 app.use('/api/chat', require('./routes/chat'));
+app.use('/api/bookings', require('./routes/bookingRoutes'));
 app.use('/assets', express.static(path.join(__dirname, '../frontend/assets')));
 app.get('/api/health', (req, res) => {
     res.status(200).json({ status: 'ok', msg: 'Heritage Service Running' });

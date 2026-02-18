@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details | Heritage of Tamil Nadu</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .event-header {
+            margin-top: var(--header-height);
+            background-color: var(--color-deep-green);
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        .event-detail-container {
+            padding: var(--spacing-xl) 0;
+        }
+        .detail-card {
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .detail-content {
+            padding: var(--spacing-xl);
+        }
+        .detail-meta {
+            color: var(--color-bronze);
+            font-weight: bold;
+            margin-bottom: var(--spacing-md);
+            font-size: var(--text-lg);
+        }
+        .detail-desc {
+            font-size: var(--text-base);
+            line-height: 1.8;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-lg);
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: var(--spacing-lg);
+            text-decoration: none;
+            color: var(--color-deep-green);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Heritage Tamil Nadu</div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="map.html">Map</a>
+                <a href="places.html">Places</a>
+                <a href="trails.html">Trails</a>
+                <a href="learn.html">Learn</a>
+                <a href="hcms/login.html" style="color: var(--color-bronze);">HCMS Login</a>
+            </nav>
+        </div>
+    </header>
+    <div id="eventContent">
+        <div class="container" style="padding: 2rem; text-align: center;">Loading event details...</div>
+    </div>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h4>Heritage Tamil Nadu</h4>
+                <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+                <br>
+                <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const contentDiv = document.getElementById('eventContent');
+            if (!id) {
+                window.location.href = 'events.html';
+                return;
+            }
+            const event = await HeritageAPI.getEventById(id);
+            if (!event || event.msg === 'Event not found') {
+                contentDiv.innerHTML = '<div class="container">Event not found.</div>';
+                return;
+            }
+            const date = new Date(event.date).toLocaleDateString(undefined, {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+            contentDiv.innerHTML = `
+                <div class="event-header">
+                    <div class="container">
+                        <h1>${event.title}</h1>
+                    </div>
+                </div>
+                <section class="event-detail-container">
+                    <div class="container">
+                        <div class="detail-card">
+                            <div class="detail-content">
+                                <div class="detail-meta">
+                                    ${date} | ${event.location}
+                                </div>
+                                <div class="detail-desc">
+                                    ${event.description}
+                                </div>
+                                <a href="events.html" class="back-btn">&larr; Back to Events</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        });
+    </script>
+    <script src="assets/js/chatbot.js"></script>
+</body>
+</html>

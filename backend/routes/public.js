@@ -45,12 +45,40 @@ router.get('/trails', async (req, res) => {
         res.status(500).send('Server Error');
     }
 });
+router.get('/trails/:id', async (req, res) => {
+    try {
+        const trail = await Trail.findById(req.params.id).populate('places', ['name', 'location']);
+        if (!trail) {
+            return res.status(404).json({ msg: 'Trail not found' });
+        }
+        res.json(trail);
+    } catch (err) {
+        if (err.kind === 'ObjectId') {
+            return res.status(404).json({ msg: 'Trail not found' });
+        }
+        res.status(500).send('Server Error');
+    }
+});
 router.get('/events', async (req, res) => {
     try {
         const events = await Event.find().sort({ date: 1 });
         res.json(events);
     } catch (err) {
         console.error(err.message);
+        res.status(500).send('Server Error');
+    }
+});
+router.get('/events/:id', async (req, res) => {
+    try {
+        const event = await Event.findById(req.params.id);
+        if (!event) {
+            return res.status(404).json({ msg: 'Event not found' });
+        }
+        res.json(event);
+    } catch (err) {
+        if (err.kind === 'ObjectId') {
+            return res.status(404).json({ msg: 'Event not found' });
+        }
         res.status(500).send('Server Error');
     }
 });

@@ -86,6 +86,18 @@
             <p>Walk through history with our designed experiences.</p>
         </div>
     </div>
+    <div class="filters" style="padding: 1rem 0; background: white; text-align: center; border-bottom: 1px solid #ddd;">
+        <div class="container">
+            <button class="filter-btn active" data-filter="all"
+                style="padding: 0.5rem 1rem; margin: 0 0.5rem; border: 1px solid var(--color-deep-green); background: none; border-radius: 4px; cursor: pointer;">All</button>
+            <button class="filter-btn" data-filter="Nature"
+                style="padding: 0.5rem 1rem; margin: 0 0.5rem; border: 1px solid var(--color-deep-green); background: none; border-radius: 4px; cursor: pointer;">Nature</button>
+            <button class="filter-btn" data-filter="Heritage"
+                style="padding: 0.5rem 1rem; margin: 0 0.5rem; border: 1px solid var(--color-deep-green); background: none; border-radius: 4px; cursor: pointer;">Heritage</button>
+            <button class="filter-btn" data-filter="Trekking"
+                style="padding: 0.5rem 1rem; margin: 0 0.5rem; border: 1px solid var(--color-deep-green); background: none; border-radius: 4px; cursor: pointer;">Trekking</button>
+        </div>
+    </div>
     <section class="trails-container">
         <div class="container" id="trailsList">
             <p>Loading trails...</p>
@@ -96,6 +108,8 @@
             <div class="footer-content">
                 <h4>Heritage Tamil Nadu</h4>
                 <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
+                <br>
+                <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
             </div>
         </div>
     </footer>
@@ -105,25 +119,54 @@
             const trails = await HeritageAPI.getTrails();
             const container = document.getElementById('trailsList');
             if (trails && trails.length > 0) {
-                container.innerHTML = trails.map(trail => `
-                    <div class="trail-card">
-                        <img src="${trail.image || 'https://loremflickr.com/600/400/nature,trail?lock=98'}" alt="${trail.title}" class="trail-img">
-                        <div class="trail-content">
-                            <h3 class="trail-title">${trail.title}</h3>
-                            <div class="trail-meta">${trail.duration} • ${trail.season} • ${trail.theme}</div>
-                            <p>${trail.description}</p>
-                            <div class="trail-steps">
-                                <strong>Stops:</strong>
-                                ${trail.places.map(p => `<span>${p.name}</span>`).join(' → ')}
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
+                renderTrails(trails);
             } else {
                 container.innerHTML = '<p>No trails found.</p>';
             }
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('active');
+                        b.style.backgroundColor = 'transparent';
+                        b.style.color = 'inherit';
+                    });
+                    btn.classList.add('active');
+                    btn.style.backgroundColor = 'var(--color-deep-green)';
+                    btn.style.color = 'white';
+                    const filter = btn.getAttribute('data-filter');
+                    if (filter === 'all') {
+                        renderTrails(trails);
+                    } else {
+                        const filtered = trails.filter(t => t.theme === filter || t.season === filter);
+                        renderTrails(filtered);
+                    }
+                });
+            });
+            function renderTrails(trailsToRender) {
+                const container = document.getElementById('trailsList');
+                if (trailsToRender && trailsToRender.length > 0) {
+                    container.innerHTML = trailsToRender.map(trail => `
+                        <div class="trail-card">
+                            <img src="${trail.image || 'https://loremflickr.com/600/400/nature,trail?lock=98'}" alt="${trail.title}" class="trail-img">
+                            <div class="trail-content">
+                                <h3 class="trail-title">${trail.title}</h3>
+                                <div class="trail-meta">${trail.duration} • ${trail.season} • ${trail.theme}</div>
+                                <p>${trail.description}</p>
+                                <div class="trail-steps">
+                                    <strong>Stops:</strong>
+                                    ${trail.places.map(p => `<span>${p.name}</span>`).join(' → ')}
+                                </div>
+                                <a href="trail-details.html?id=${trail._id}" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.5rem 1rem; margin-top: 1rem;">View Details</a>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p>No trails found for this category.</p>';
+                }
+            }
         });
     </script>
-<script src="assets/js/chatbot.js"></script>
+    <script src="assets/js/chatbot.js"></script>
 </body>
 </html>

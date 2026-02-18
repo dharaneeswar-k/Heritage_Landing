@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings | HCMS</title>
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+</head>
+<body>
+    <div class="hcms-layout">
+        <aside class="sidebar">
+            <h3>HCMS Portal</h3>
+            <nav>
+                <a href="dashboard.html" class="menu-item">Dashboard</a>
+                <a href="manage-places.html" class="menu-item">Manage Places</a>
+                <a href="manage-hotels.html" class="menu-item">Manage Hotels</a>
+                <a href="manage-trails.html" class="menu-item">Manage Trails</a>
+                <a href="manage-events.html" class="menu-item">Manage Events</a>
+                <a href="manage-seasons.html" class="menu-item">Manage Seasons</a>
+                <a href="manage-bookings.html" class="menu-item active">Manage Bookings</a>
+                <a href="#" class="menu-item" onclick="HCMS.logout()">Logout</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="header-bar">
+                <h2>Manage Bookings</h2>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 0.9rem; color: #666;">View:</span>
+                    <select style="padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                        <option>All Bookings</option>
+                        <option>Confirmed</option>
+                        <option>Pending</option>
+                    </select>
+                    <span id="userRole"
+                        style="font-weight: bold; color: var(--color-deep-green); margin-left: 15px;">ADMIN</span>
+                </div>
+            </div>
+            <div
+                style="overflow-x: auto; background: white; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Guest Info</th>
+                            <th>Hotel Details</th>
+                            <th>Stay Dates</th>
+                            <th>Guests</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsList">
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding: 3rem; color: #666;">Loading booking
+                                data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="../assets/js/hcms.js"></script>
+    <script>
+        if (!HCMS.checkAuth()) {
+            window.location.href = 'login.html';
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadBookings();
+        });
+        async function loadBookings() {
+            const token = localStorage.getItem('hcms_token');
+            console.log("Loading bookings... Token present:", !!token);
+            try {
+                const API_URL = 'http://localhost:5000/api';
+                console.log(`Fetching from: ${API_URL}/bookings/admin/all`);
+                const response = await fetch(`${API_URL}/bookings/admin/all`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) {
+                    const errText = await response.text();
+                    throw new Error(`Failed to fetch: ${response.status} ${response.statusText} - ${errText}`);
+                }
+                const bookings = await response.json();
+                console.log("Bookings received:", bookings);
+                renderBookings(bookings);
+            } catch (error) {
+                console.error("Load Booking Error:", error);
+                document.getElementById('bookingsList').innerHTML =
+                    `<tr><td colspan="6" style="text-align:center; padding: 2rem; color:red">
+                        <i class="fas fa-exclamation-triangle"></i> <strong>Error:</strong> ${error.message}<br>
+                        <small>Check console (F12) for details.</small>
+                    </td></tr>`;
+            }
+        }
+        function renderBookings(bookings) {
+            const container = document.getElementById('bookingsList');
+            if (!bookings || bookings.length === 0) {
+                container.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding: 4rem;">
+                            <div style="color: #ccc; font-size: 3rem; margin-bottom: 1rem;"><i class="fas fa-calendar-times"></i></div>
+                            <p style="color: #666; font-size: 1.1rem;">No bookings found yet.</p>
+                        </td>
+                    </tr>`;
+                return;
+            }
+            container.innerHTML = bookings.map(b => {
+                const checkIn = new Date(b.checkIn).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+                const checkOut = new Date(b.checkOut).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+                const nights = Math.ceil((new Date(b.checkOut) - new Date(b.checkIn)) / (1000 * 60 * 60 * 24));
+                const placeName = b.hotelId && b.hotelId.placeId ? b.hotelId.placeId.name : '<span style="color:red">Unknown Place</span>';
+                const hotelName = b.hotelId ? b.hotelId.name : '<span style="color:red">Unknown Hotel</span>';
+                const statusClass = `status-${b.status.toLowerCase()}`;
+                const statusOptions = ['Pending', 'Confirmed', 'Cancelled'];
+                const statusSelect = `
+                    <select onchange="updateStatus('${b._id}', this.value)" 
+                            style="padding: 4px; border-radius: 4px; border: 1px solid #ddd; font-size: 0.8rem; background: ${b.status === 'Confirmed' ? '#d4edda' : b.status === 'Cancelled' ? '#f8d7da' : '#fff3cd'}">
+                        ${statusOptions.map(s => `<option value="${s}" ${b.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                `;
+                return `
+                <tr>
+                    <td>
+                        <div style="font-weight: bold; font-size: 1.05rem;">${b.customerName}</div>
+                        <div style="font-size: 0.85rem; color: #666; margin-top: 2px;"><i class="fas fa-envelope" style="font-size: 0.7rem;"></i> ${b.email}</div>
+                        <div style="font-size: 0.85rem; color: #666;"><i class="fas fa-phone" style="font-size: 0.7rem;"></i> ${b.phone}</div>
+                    </td>
+                    <td>
+                        <div style="font-weight: bold; color: var(--color-deep-green);">${hotelName}</div>
+                        <div style="font-size: 0.85rem; color: #666;"><i class="fas fa-map-marker-alt"></i> ${placeName}</div>
+                    </td>
+                    <td>
+                        <div><span style="font-weight: bold;">In:</span> ${checkIn}</div>
+                        <div><span style="font-weight: bold;">Out:</span> ${checkOut}</div>
+                        <div style="font-size: 0.8rem; color: #888; margin-top: 2px;">(${nights} Nights)</div>
+                    </td>
+                    <td style="font-size: 1.1rem; text-align: center;">${b.guests}</td>
+                    <td>${statusSelect}</td>
+                    <td>
+                        <button class="btn-action" onclick="alert('Viewing Details for ${b.customerName}')"><i class="fas fa-eye"></i> View</button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+        async function updateStatus(id, newStatus) {
+            const token = localStorage.getItem('hcms_token');
+            if (!confirm(`Are you sure you want to change status to ${newStatus}?`)) {
+                await loadBookings(); 
+                return;
+            }
+            try {
+                const API_URL = 'http://localhost:5000/api';
+                const response = await fetch(`${API_URL}/bookings/${id}/status`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Failed: ${response.status} ${response.statusText} - ${errorText}`);
+                }
+                await loadBookings(); 
+            } catch (error) {
+                console.error(error);
+                alert('Error updating status: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

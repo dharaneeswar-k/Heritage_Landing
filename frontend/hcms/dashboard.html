@@ -7,72 +7,9 @@
     <link rel="stylesheet" href="../assets/css/reset.css">
     <link rel="stylesheet" href="../assets/css/variables.css">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <style>
-        .hcms-layout {
-            display: flex;
-            min-height: 100vh;
-        }
-        .sidebar {
-            width: 250px;
-            background-color: var(--color-deep-green-dark);
-            color: var(--color-white);
-            padding: var(--spacing-lg);
-            flex-shrink: 0;
-        }
-        .sidebar h3 {
-            color: var(--color-bronze);
-            margin-bottom: var(--spacing-xl);
-            font-size: var(--text-lg);
-        }
-        .menu-item {
-            display: block;
-            padding: var(--spacing-sm);
-            color: var(--color-stone-medium);
-            text-decoration: none;
-            margin-bottom: var(--spacing-xs);
-            border-radius: var(--radius-sm);
-        }
-        .menu-item:hover,
-        .menu-item.active {
-            background-color: var(--color-deep-green);
-            color: var(--color-white);
-        }
-        .main-content {
-            flex-grow: 1;
-            padding: var(--spacing-xl);
-            background-color: var(--color-stone-light);
-        }
-        .header-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--spacing-xl);
-            border-bottom: 1px solid var(--color-stone-medium);
-            padding-bottom: var(--spacing-md);
-        }
-        .stat-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--spacing-lg);
-            margin-bottom: var(--spacing-xl);
-        }
-        .stat-card {
-            background: var(--color-white);
-            padding: var(--spacing-lg);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-sm);
-        }
-        .stat-number {
-            font-size: var(--text-3xl);
-            font-weight: 700;
-            color: var(--color-bronze);
-        }
-        .action-needed {
-            background: var(--color-white);
-            padding: var(--spacing-lg);
-            border-radius: var(--radius-md);
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
 </head>
 <body>
     <div class="hcms-layout">
@@ -81,8 +18,11 @@
             <nav>
                 <a href="dashboard.html" class="menu-item active">Dashboard</a>
                 <a href="manage-places.html" class="menu-item">Manage Places</a>
+                <a href="manage-hotels.html" class="menu-item">Manage Hotels</a>
                 <a href="manage-trails.html" class="menu-item">Manage Trails</a>
                 <a href="manage-events.html" class="menu-item">Manage Events</a>
+                <a href="manage-seasons.html" class="menu-item">Manage Seasons</a>
+                <a href="manage-bookings.html" class="menu-item">Manage Bookings</a>
                 <a href="#" class="menu-item" onclick="HCMS.logout()">Logout</a>
             </nav>
         </aside>
@@ -94,15 +34,19 @@
             <div class="stat-grid">
                 <div class="stat-card">
                     <p>Total Heritage Places</p>
-                    <div class="stat-number">5</div>
+                    <div class="stat-number" id="totalPlaces">...</div>
                 </div>
                 <div class="stat-card">
                     <p>Active Trails</p>
-                    <div class="stat-number">2</div>
+                    <div class="stat-number" id="activeTrails">...</div>
                 </div>
                 <div class="stat-card">
                     <p>Upcoming Events</p>
-                    <div class="stat-number">2</div>
+                    <div class="stat-number" id="upcomingEvents">...</div>
+                </div>
+                <div class="stat-card">
+                    <p>Total Bookings</p>
+                    <div class="stat-number" id="totalBookings">...</div>
                 </div>
             </div>
             <div class="action-needed">
@@ -112,6 +56,9 @@
                     Place</button>
                 <button class="btn btn-outline" style="margin-left: 1rem;"
                     onclick="window.location.href='manage-seasons.html'">Update Seasons</button>
+                <button class="btn btn-outline"
+                    style="margin-left: 1rem; border-color: var(--color-deep-green); color: var(--color-deep-green);"
+                    onclick="window.location.href='manage-bookings.html'">View Bookings</button>
             </div>
         </main>
     </div>
@@ -123,6 +70,43 @@
         }
         const role = localStorage.getItem('role');
         document.getElementById('userRole').textContent = role ? role.toUpperCase() : 'USER';
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadDashboardStats();
+        });
+        async function loadDashboardStats() {
+            try {
+                const [places, trails, events, bookings] = await Promise.all([
+                    HCMS.getProtected('/places'),
+                    HCMS.getProtected('/trails'),
+                    HCMS.getProtected('/events'),
+                    HCMS.getAllBookings()
+                ]);
+                animateValue("totalPlaces", 0, places ? places.length : 0, 1000);
+                animateValue("activeTrails", 0, trails ? trails.length : 0, 1000);
+                animateValue("upcomingEvents", 0, events ? events.length : 0, 1000);
+                animateValue("totalBookings", 0, bookings ? bookings.length : 0, 1000);
+            } catch (error) {
+                console.error("Failed to load dashboard stats:", error);
+            }
+        }
+        function animateValue(id, start, end, duration) {
+            if (start === end) {
+                document.getElementById(id).textContent = end;
+                return;
+            }
+            const range = end - start;
+            let current = start;
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.abs(Math.floor(duration / range));
+            const obj = document.getElementById(id);
+            const timer = setInterval(function () {
+                current += increment;
+                obj.textContent = current;
+                if (current == end) {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
     </script>
 </body>
 </html>
