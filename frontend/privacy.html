@@ -32,12 +32,38 @@
             list-style-type: disc;
         }
     </style>
+    <style>
+        /* Force kill Google Translate banner */
+        .goog-te-banner-frame, 
+        .goog-te-banner-frame.skiptranslate,
+        #goog-gt-tt, 
+        .goog-te-balloon-frame,
+        .goog-te-gadget-icon,
+        #\3a 1\.container,
+        #\3a 0\.container,
+        #google_translate_element {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        body { top: 0px !important; }
+        html { margin-top: 0px !important; }
+    </style>
 </head>
 <body>
     <header class="main-header">
         <div class="container">
             <div class="logo">Heritage Tamil Nadu</div>
             <nav class="nav-links">
+            <div class="lang-switcher-container">
+                <select id="languageSwitcher" class="lang-switcher">
+                    <option value="en">🌐 English</option>
+                    <option value="ta">🌐 தமிழ்</option>
+                    <option value="hi">🌐 हिन्दी</option>
+                    <option value="ml">🌐 മലയാളം</option>
+                    <option value="kn">🌐 ಕನ್ನಡ</option>
+                </select>
+                <div id="google_translate_element" style="display:none;"></div>
+            </div>
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="map.html">Map</a>
@@ -87,5 +113,12 @@
     </footer>
     <script src="assets/js/api.js"></script>
     <script src="assets/js/chatbot.js"></script>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'en,ta,hi,ml,kn'}, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="assets/js/gtranslate-helper.js"></script>
 </body>
 </html>

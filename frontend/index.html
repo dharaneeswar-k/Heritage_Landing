@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,27 @@
     <link rel="stylesheet" href="assets/css/variables.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <style>
+        /* Force kill Google Translate banner */
+        .goog-te-banner-frame,
+        .goog-te-banner-frame.skiptranslate,
+        #goog-gt-tt,
+        .goog-te-balloon-frame,
+        .goog-te-gadget-icon,
+        #\3a 1\.container,
+        #\3a 0\.container,
+        #google_translate_element {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+        body {
+            top: 0px !important;
+        }
+
+        html {
+            margin-top: 0px !important;
+        }
+
         .hero {
             height: 90vh;
             background-color: var(--color-deep-green-dark);
@@ -20,6 +42,7 @@
             margin-top: var(--header-height);
             overflow: hidden;
         }
+
         .hero-slides-container {
             position: absolute;
             top: 0;
@@ -28,6 +51,7 @@
             height: 100%;
             z-index: 1;
         }
+
         .hero-slide {
             position: absolute;
             top: 0;
@@ -40,10 +64,12 @@
             transition: opacity 1.5s ease-in-out, transform 6s ease;
             transform: scale(1);
         }
+
         .hero-slide.active {
             opacity: 1;
             transform: scale(1.05);
         }
+
         .hero-overlay {
             position: absolute;
             top: 0;
@@ -53,12 +79,14 @@
             background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
             z-index: 2;
         }
+
         .hero-content {
             position: relative;
             z-index: 3;
             max-width: 800px;
             padding: 0 var(--spacing-md);
         }
+
         .hero-content h1 {
             font-size: var(--text-4xl);
             margin-bottom: var(--spacing-md);
@@ -67,6 +95,7 @@
             text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
             animation: fadeInUp 1s ease-out;
         }
+
         .hero-tagline {
             font-size: var(--text-xl);
             font-family: var(--font-body);
@@ -75,26 +104,31 @@
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
             animation: fadeInUp 1s ease-out 0.2s backwards;
         }
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
         .discovery {
             padding: var(--spacing-2xl) 0;
             background-color: var(--color-white);
         }
+
         .discovery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: var(--spacing-lg);
             margin-top: var(--spacing-lg);
         }
+
         .card {
             background: var(--color-stone-light);
             padding: var(--spacing-md);
@@ -104,29 +138,35 @@
             transition: transform 0.3s ease;
             cursor: pointer;
         }
+
         .card:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-md);
         }
+
         .card h3 {
             font-size: var(--text-lg);
             margin-bottom: var(--spacing-sm);
             color: var(--color-bronze);
         }
+
         .categories {
             padding: var(--spacing-2xl) 0;
         }
+
         .section-title {
             text-align: center;
             margin-bottom: var(--spacing-lg);
             font-size: var(--text-3xl);
             color: var(--color-deep-green);
         }
+
         .category-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: var(--spacing-md);
         }
+
         .cat-item {
             background-color: var(--color-deep-green);
             color: var(--color-white);
@@ -136,36 +176,44 @@
             font-family: var(--font-heading);
             transition: background 0.3s;
         }
+
         .cat-item:hover {
             background-color: var(--color-bronze);
         }
+
         .featured-places {
             padding: var(--spacing-2xl) 0;
             background-color: var(--color-white);
         }
+
         .place-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: var(--spacing-lg);
         }
+
         .place-card {
             background: var(--color-stone-light);
             border-radius: var(--radius-md);
             overflow: hidden;
             box-shadow: var(--shadow-sm);
         }
+
         .place-img {
             height: 200px;
             width: 100%;
             object-fit: cover;
         }
+
         .place-content {
             padding: var(--spacing-md);
         }
+
         .place-title {
             font-size: var(--text-lg);
             margin-bottom: var(--spacing-xs);
         }
+
         .place-meta {
             font-size: var(--text-sm);
             color: var(--color-text-muted);
@@ -173,11 +221,22 @@
         }
     </style>
 </head>
+
 <body>
     <header class="main-header">
         <div class="container">
             <div class="logo">Heritage Tamil Nadu</div>
             <nav class="nav-links">
+                <div class="lang-switcher-container">
+                    <select id="languageSwitcher" class="lang-switcher">
+                        <option value="en">🌐 English</option>
+                        <option value="ta">🌐 தமிழ்</option>
+                        <option value="hi">🌐 हिन्दी</option>
+                        <option value="ml">🌐 മലയാളം</option>
+                        <option value="kn">🌐 ಕನ್ನಡ</option>
+                    </select>
+                    <div id="google_translate_element" style="display:none;"></div>
+                </div>
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="map.html">Map</a>
@@ -201,7 +260,8 @@
     <section class="content-intro">
         <div class="container">
             <h2 class="section-title">The Soul of the South</h2>
-            <p>"Tamil Nadu is not just a destination; it is an experience of living history. From the towering gopurams
+            <p>"Tamil Nadu is not just a destination; it is an experience of living history. From
+                the towering gopurams
                 that touch the sky to the rhythmic beats of Bharatanatyam, every corner of this land tells a story that
                 is thousands of years old. Come, immerse yourself in a culture that celebrates art, devotion, and
                 hospitality."</p>
@@ -301,10 +361,12 @@
                 <h4>Heritage Tamil Nadu</h4>
                 <p>&copy; 2026 Heritage Portal. All rights reserved.</p>
                 <br>
-                <a href="privacy.html">Privacy Policy</a> | <a href="contact.html">Contact Us</a>
+                <a href="privacy.html">Privacy Policy</a> | <a href="contact.html"
+                   >Contact Us</a>
             </div>
         </div>
     </footer>
+
     <script src="assets/js/api.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
@@ -353,5 +415,14 @@
         }, 5000); 
     </script>
     <script src="assets/js/chatbot.js"></script>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,ta,hi,ml,kn' }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="assets/js/gtranslate-helper.js"></script>
 </body>
+
 </html>

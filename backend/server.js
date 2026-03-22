@@ -6,7 +6,10 @@ const connectDB = require('./config/db');
 connectDB();
 const app = express();
 const corsOptions = {
-    origin: ['http://127.0.0.1:5500', 'http://localhost:5500'],
+    origin: function (origin, callback) {
+        // Allow all origins for development to prevent CORS issues
+        callback(null, true);
+    },
     credentials: true,
     optionsSuccessStatus: 200
 };
