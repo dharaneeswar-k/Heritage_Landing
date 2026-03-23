@@ -58,20 +58,35 @@
             margin-bottom: var(--spacing-md);
         }
     </style>
+    
     <style>
-        /* Force kill Google Translate banner */
+        /* Force kill Google Translate banner and all related overhead */
         .goog-te-banner-frame, 
         .goog-te-banner-frame.skiptranslate,
-        #goog-gt-tt, 
-        .goog-te-balloon-frame,
         .goog-te-gadget-icon,
+        .goog-te-menu-value img,
+        .goog-te-menu-value span,
+        #goog-gt-tt, 
+        .goog-tooltip,
+        .goog-tooltip:hover,
+        .goog-text-highlight,
+        .goog-te-balloon-frame,
         #\3a 1\.container,
         #\3a 0\.container,
-        #google_translate_element {
+        .skiptranslate {
             display: none !important;
             visibility: hidden !important;
+            height: 0px !important;
+            opacity: 0 !important;
         }
-        body { top: 0px !important; }
+        /* Reveal our container even if .skiptranslate is hidden globally */
+        .lang-switcher-container, .lang-switcher-container * {
+            display: flex !important;
+            visibility: visible !important;
+            height: auto !important;
+            opacity: 1 !important;
+        }
+        body { top: 0px !important; position: static !important; }
         html { margin-top: 0px !important; }
     </style>
 </head>

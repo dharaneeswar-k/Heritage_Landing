@@ -6,7 +6,6 @@ This guide provides step-by-step instructions to set up the Heritage of Tamil Na
 
 Before starting, ensure you have the following installed:
 1.  **Node.js**: Download and install from [nodejs.org](https://nodejs.org/) (LTS version recommended).
-    *   Verify installation: `node -v` and `npm -v`.
 2.  **Git**: Download from [git-scm.com](https://git-scm.com/).
 3.  **MongoDB**: You have two options:
     *   **Local**: Install MongoDB Community Server.
@@ -47,15 +46,15 @@ The backend handles the API, Database connection, and the AI Chatbot.
     NODE_ENV=development
     PORT=5000
     
-    # MongoDB Connection String (Replace with your own if needed)
-    MONGO_URI=mongodb+srv://dharaneeswar07_db_user:U7wxuMNU03YB4nqI@cluster0.nc8ap6w.mongodb.net/heritage_tn?retryWrites=true&w=majority&appName=Cluster0
+    # MongoDB Connection String (Replace with your own)
+    MONGO_URI=your_mongodb_connection_string_here
     
     # Security Key (You can change this)
-    JWT_SECRET=heritage_secret_key_secure_123
+    JWT_SECRET=your_jwt_secret_here
     
     # Gemini AI API Key (Required for Chatbot)
     # Get one here: https://aistudio.google.com/app/apikey
-    GEMINI_API_KEY=AIzaSyCCsV35QU0hCQI9OTMr6Sy86l6N_kH8JDg
+    GEMINI_API_KEY=your_gemini_api_key_here
     ```
 
 4.  **Start the Server**:
@@ -82,7 +81,6 @@ The frontend is a static HTML/CSS/JS site, so it's very easy to run.
         *   Right-click `frontend/index.html` and select "Open with Live Server".
     *   **Option B (Direct Open)**:
         *   Simply double-click `frontend/index.html` in your file explorer.
-        *   *Note*: Some features like the Map might behave differently depending on browser security settings when opened directly as a file.
 
 ---
 
@@ -92,7 +90,7 @@ The frontend is a static HTML/CSS/JS site, so it's very easy to run.
 2.  **Interactive Map**: Go to the "Map" page. Verify the map loads and you can see pins for Heritage sites.
 3.  **Chatbot**:
     *   Look for the floating icon in the bottom-right.
-    *   Click it and say "Vanakkam" or ask "Tell me about Thanjavur".
+    *   Click it and ask "Vanakkam" or ask "Tell me about Thanjavur".
     *   Ensure it replies in the correct language.
 
 ---
@@ -102,8 +100,8 @@ The frontend is a static HTML/CSS/JS site, so it's very easy to run.
 -   **Chatbot not working?**
     *   Check the backend terminal for errors.
     *   Ensure `GEMINI_API_KEY` is correct in `.env`.
-    *   Ensure the backend is running on port 5000 (`http://localhost:5000`).
+    *   Ensure the backend is running on port 5000.
 
 -   **Database Error?**
-    *   Ensure your internet is active (if using the Cloud MongoDB URI provided).
+    *   Ensure your internet is active (if using Cloud MongoDB).
     *   If using local MongoDB, update `MONGO_URI` to `mongodb://localhost:27017/heritage_tn`.

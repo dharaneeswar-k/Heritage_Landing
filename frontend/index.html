@@ -8,217 +8,36 @@
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/variables.css">
     <link rel="stylesheet" href="assets/css/styles.css">
+    
     <style>
-        /* Force kill Google Translate banner */
-        .goog-te-banner-frame,
+        /* Force kill Google Translate banner and all related overhead */
+        .goog-te-banner-frame, 
         .goog-te-banner-frame.skiptranslate,
-        #goog-gt-tt,
-        .goog-te-balloon-frame,
         .goog-te-gadget-icon,
+        .goog-te-menu-value img,
+        .goog-te-menu-value span,
+        #goog-gt-tt, 
+        .goog-tooltip,
+        .goog-tooltip:hover,
+        .goog-text-highlight,
+        .goog-te-balloon-frame,
         #\3a 1\.container,
         #\3a 0\.container,
-        #google_translate_element {
+        .skiptranslate {
             display: none !important;
             visibility: hidden !important;
+            height: 0px !important;
+            opacity: 0 !important;
         }
-
-        body {
-            top: 0px !important;
+        /* Reveal our container even if .skiptranslate is hidden globally */
+        .lang-switcher-container, .lang-switcher-container * {
+            display: flex !important;
+            visibility: visible !important;
+            height: auto !important;
+            opacity: 1 !important;
         }
-
-        html {
-            margin-top: 0px !important;
-        }
-
-        .hero {
-            height: 90vh;
-            background-color: var(--color-deep-green-dark);
-            color: var(--color-white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            margin-top: var(--header-height);
-            overflow: hidden;
-        }
-
-        .hero-slides-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .hero-slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            transition: opacity 1.5s ease-in-out, transform 6s ease;
-            transform: scale(1);
-        }
-
-        .hero-slide.active {
-            opacity: 1;
-            transform: scale(1.05);
-        }
-
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
-            z-index: 2;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 3;
-            max-width: 800px;
-            padding: 0 var(--spacing-md);
-        }
-
-        .hero-content h1 {
-            font-size: var(--text-4xl);
-            margin-bottom: var(--spacing-md);
-            color: var(--color-white);
-            letter-spacing: 0.1em;
-            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero-tagline {
-            font-size: var(--text-xl);
-            font-family: var(--font-body);
-            font-style: italic;
-            margin-bottom: var(--spacing-lg);
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 1s ease-out 0.2s backwards;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .discovery {
-            padding: var(--spacing-2xl) 0;
-            background-color: var(--color-white);
-        }
-
-        .discovery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: var(--spacing-lg);
-            margin-top: var(--spacing-lg);
-        }
-
-        .card {
-            background: var(--color-stone-light);
-            padding: var(--spacing-md);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-sm);
-            text-align: center;
-            transition: transform 0.3s ease;
-            cursor: pointer;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .card h3 {
-            font-size: var(--text-lg);
-            margin-bottom: var(--spacing-sm);
-            color: var(--color-bronze);
-        }
-
-        .categories {
-            padding: var(--spacing-2xl) 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: var(--spacing-lg);
-            font-size: var(--text-3xl);
-            color: var(--color-deep-green);
-        }
-
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: var(--spacing-md);
-        }
-
-        .cat-item {
-            background-color: var(--color-deep-green);
-            color: var(--color-white);
-            padding: var(--spacing-lg);
-            text-align: center;
-            border-radius: var(--radius-sm);
-            font-family: var(--font-heading);
-            transition: background 0.3s;
-        }
-
-        .cat-item:hover {
-            background-color: var(--color-bronze);
-        }
-
-        .featured-places {
-            padding: var(--spacing-2xl) 0;
-            background-color: var(--color-white);
-        }
-
-        .place-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: var(--spacing-lg);
-        }
-
-        .place-card {
-            background: var(--color-stone-light);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .place-img {
-            height: 200px;
-            width: 100%;
-            object-fit: cover;
-        }
-
-        .place-content {
-            padding: var(--spacing-md);
-        }
-
-        .place-title {
-            font-size: var(--text-lg);
-            margin-bottom: var(--spacing-xs);
-        }
-
-        .place-meta {
-            font-size: var(--text-sm);
-            color: var(--color-text-muted);
-            margin-bottom: var(--spacing-sm);
-        }
+        body { top: 0px !important; position: static !important; }
+        html { margin-top: 0px !important; }
     </style>
 </head>
 

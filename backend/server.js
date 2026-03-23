@@ -7,7 +7,6 @@ connectDB();
 const app = express();
 const corsOptions = {
     origin: function (origin, callback) {
-        // Allow all origins for development to prevent CORS issues
         callback(null, true);
     },
     credentials: true,
